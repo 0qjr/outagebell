@@ -117,5 +117,10 @@
   "error_url": "Saisissez une adresse complète qui commence par http:// ou https://, sans identifiant ni mot de passe.",
   "error_interval": "Saisissez un nombre entier entre 1 et 1440.",
   "error_expected_text": "Saisissez 200 caractères ou moins.",
-  "status_title": "État des services"
+  "status_title": "État des services",
+  "cli_run_help": "lancer le tableau de bord et la surveillance sur cet ordinateur",
+  "cli_host_help": "adresse d'écoute (par défaut : 127.0.0.1)",
+  "cli_port_help": "port d'écoute (par défaut : 8000)",
+  "cli_debug_help": "recharger le code quand il change",
+  "database_unavailable": "Impossible d'ouvrir la base de données : {path}"
 }

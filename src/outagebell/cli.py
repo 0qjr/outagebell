@@ -7,6 +7,7 @@ from getpass import getpass
 from werkzeug.security import generate_password_hash
 
 from outagebell import __version__
+from outagebell.server import run_local_server
 from outagebell.translation import LANGUAGES, detect_system_language, translate
 
 MINIMUM_PASSWORD_LENGTH = 10
@@ -37,6 +38,17 @@ def build_parser(language: str) -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     hash_parser = commands.add_parser("hash-password", help=translate(language, "cli_hash_help"))
     add_language_option(hash_parser, language)
+    run_parser = commands.add_parser("run", help=translate(language, "cli_run_help"))
+    add_language_option(run_parser, language)
+    run_parser.add_argument(
+        "--host", default="127.0.0.1", help=translate(language, "cli_host_help")
+    )
+    run_parser.add_argument(
+        "--port", type=int, default=8000, help=translate(language, "cli_port_help")
+    )
+    run_parser.add_argument(
+        "--debug", action="store_true", help=translate(language, "cli_debug_help")
+    )
     return parser
 
 
@@ -56,5 +68,8 @@ def print_password_hash(language: str) -> int:
 def main(arguments: Sequence[str] | None = None) -> int:
     given = sys.argv[1:] if arguments is None else arguments
     language = select_language(given)
-    build_parser(language).parse_args(given)
-    return print_password_hash(language)
+    options = build_parser(language).parse_args(given)
+    if options.command == "hash-password":
+        return print_password_hash(language)
+    run_local_server(language, options.host, options.port, options.debug)
+    return 0

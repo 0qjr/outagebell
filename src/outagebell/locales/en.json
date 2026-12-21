@@ -117,5 +117,10 @@
   "error_url": "Enter a full address that starts with http:// or https://, without a user name or password.",
   "error_interval": "Enter a whole number between 1 and 1440.",
   "error_expected_text": "Enter 200 characters or less.",
-  "status_title": "Service status"
+  "status_title": "Service status",
+  "cli_run_help": "start the dashboard and the monitoring on this computer",
+  "cli_host_help": "address to listen on (default: 127.0.0.1)",
+  "cli_port_help": "port to listen on (default: 8000)",
+  "cli_debug_help": "reload the code when it changes",
+  "database_unavailable": "The database cannot be opened: {path}"
 }
