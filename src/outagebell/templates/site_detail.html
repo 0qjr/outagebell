@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "macros.html" import action_button, moment, state_text %}
+{% set site = overview.site %}
+{% set latest_check = overview.latest_check %}
+{% block title %}{{ site.name }}{% endblock %}
+{% block band_state %}{{ "band-down" if overview.incident and not site.is_paused }}{% endblock %}
+{% block actions %}
+<div class="actions">
+  <a class="button" href="{{ url_for('dashboard.show_site_settings', site_id=site.id) }}">{{ t("edit") }}</a>
+  {% if site.is_paused %}
+  {{ action_button("dashboard.resume_site", t("resume"), "button", site.id) }}
+  {% else %}
+  {{ action_button("dashboard.pause_site", t("pause"), "button", site.id) }}
+  {% endif %}
+</div>
+{% endblock %}
+{% block headline %}
+<h1>{{ site.name }}</h1>
+<p>{{ state_text(t, duration, now, overview) }} <a href="{{ site.url }}" rel="noreferrer">{{ site.url }}</a></p>
+{% endblock %}
+{% block content %}
+<section aria-labelledby="availability-title">
+  <h2 id="availability-title">{{ t("availability") }}</h2>
+  <dl class="figures">
+    {% for name in periods %}
+    <div><dt>{{ t("period_" ~ name) }}</dt><dd>{{ percentage(overview.availability[name]) }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section aria-labelledby="response-title">
+  <div class="section-heading">
+    <h2 id="response-title">{{ t("response_time") }}</h2>
+    <nav class="periods" aria-label="{{ t('chart_period') }}">
+      {% for name in periods %}
+      <a href="?period={{ name }}"{% if name == period %} aria-current="true"{% endif %}>{{ t("period_" ~ name) }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  {% if points %}
+  <div class="chart" data-points="{{ chart.hover_points }}">
+    <div class="chart-scale" aria-hidden="true"><span>{{ chart.scale_top }} ms</span><span>{{ chart.scale_top // 2 }}</span><span>0</span></div>
+    <div class="chart-plot">
+      <svg viewBox="0 0 960 240" preserveAspectRatio="none" role="img" aria-label="{{ t('chart_label') }}">
+        {% for outage in chart.outages %}<rect class="chart-outage" x="{{ outage.x }}" y="0" width="{{ outage.width }}" height="240"></rect>{% endfor %}
+        <path class="chart-grid" d="M0 0H960M0 120H960M0 240H960"></path>
+        <path class="chart-line" d="{{ chart.line_path }}"></path>
+        <path class="chart-cursor" d=""></path>
+      </svg>
+      <p class="chart-tooltip" hidden></p>
+    </div>
+    <div class="chart-times" aria-hidden="true">
+      {% for label in chart.time_labels %}{{ moment(label, "hour" if period == "24h" else "day") }}{% endfor %}
+    </div>
+  </div>
+  {% if chart.outages %}<p class="legend"><span class="legend-outage" aria-hidden="true"></span>{{ t("outage") }}</p>{% endif %}
+  <details>
+    <summary>{{ t("chart_table") }}</summary>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">{{ t("time") }}</th><th scope="col" class="number">{{ t("response_time") }}</th></tr></thead>
+        <tbody>
+          {% for point in points | reverse %}<tr><td>{{ moment(point.measured_at) }}</td><td class="number">{{ point.response_ms }} ms</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% else %}
+  <p class="secondary">{{ t("chart_empty") }}</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="incidents-title">
+  <h2 id="incidents-title">{{ t("incidents") }}</h2>
+  {% if incidents %}
+  <ul class="incident-list">
+    {% for incident in incidents %}
+    <li{% if incident.ended_at is none %} class="incident-open"{% endif %}>
+      <strong>{{ duration((incident.ended_at or now) - incident.started_at) }}{% if incident.ended_at is none %}, {{ t("incident_open") }}{% endif %}</strong>
+      <span>{{ cause(incident) }}</span>
+      <span class="secondary">{{ moment(incident.started_at) }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="secondary">{{ t("incidents_empty") }}</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="checks-title">
+  <h2 id="checks-title">{{ t("monitoring") }}</h2>
+  <dl class="facts">
+    <div><dt>{{ t("latest_check") }}</dt><dd>{% if latest_check %}{{ moment(latest_check.checked_at) }}{% else %}{{ t("not_available") }}{% endif %}</dd></div>
+    <div><dt>{{ t("latest_result") }}</dt><dd>{% if not latest_check %}{{ t("not_available") }}{% elif latest_check.is_successful %}{{ t("http_code", status=latest_check.status_code) }}, {{ latest_check.response_ms }} ms{% else %}{{ cause(latest_check) }}{% endif %}</dd></div>
+    <div><dt>{{ t("certificate") }}</dt><dd>{% if site.certificate_expires_at %}{% set days = days_until(site.certificate_expires_at) %}<span{% if days <= certificate_warning_days %} class="warning"{% endif %}>{{ t_count("days_left", days) }}</span>, {{ moment(site.certificate_expires_at) }}{% else %}{{ t("not_available") }}{% endif %}</dd></div>
+    <div><dt>{{ t("frequency") }}</dt><dd>{{ t_count("every_minutes", site.interval_seconds // 60) }}</dd></div>
+    {% if site.expected_text %}<div><dt>{{ t("field_expected_text") }}</dt><dd>{{ site.expected_text }}</dd></div>{% endif %}
+    <div><dt>{{ t("public_page") }}</dt><dd>{% if site.is_public %}<a href="{{ url_for('status.show_status') }}">{{ t("shown") }}</a>{% else %}{{ t("not_shown") }}{% endif %}</dd></div>
+  </dl>
+</section>
+{% endblock %}

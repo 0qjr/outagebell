@@ -1,0 +1,35 @@
+{% macro preference_link(name, value, label, is_current) %}
+<a href="?{{ name }}={{ value }}"{% if name == "lang" %} lang="{{ value }}"{% endif %}{% if is_current %} aria-current="true"{% endif %}>{{ label }}</a>
+{% endmacro %}
+
+{% macro moment(timestamp, format="full") %}
+<time datetime="{{ timestamp | iso_time }}" data-format="{{ format }}">{{ timestamp | utc_time }}</time>
+{% endmacro %}
+
+{% macro action_button(endpoint, label, style="button", site_id=none) %}
+<form method="post" action="{{ url_for(endpoint, site_id=site_id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="{{ style }}" type="submit">{{ label }}</button>
+</form>
+{% endmacro %}
+
+{% macro day_strip(strip, label) %}
+<svg class="strip" viewBox="0 0 {{ strip | length * 4 }} 28" preserveAspectRatio="none" role="img" aria-label="{{ label }}">
+  {% for state in strip %}
+  {% set height = {"up": 16, "down": 28, "empty": 3}[state] %}
+  <rect class="strip-{{ state }}" x="{{ loop.index0 * 4 }}" y="{{ 28 - height }}" width="3" height="{{ height }}"></rect>
+  {% endfor %}
+</svg>
+{% endmacro %}
+
+{% macro state_name(site) %}{{ "paused" if site.is_paused else site.status }}{% endmacro %}
+
+{% macro state_text(t, duration, now, overview) %}
+{% if overview.site.is_paused %}{{ t("state_paused") }}
+{% elif overview.incident %}{{ t("state_down_since", duration=duration(now - overview.incident.started_at)) }}
+{% else %}{{ t("state_" ~ overview.site.status) }}{% endif %}
+{% endmacro %}
+
+{% macro state_mark(site) %}
+<span class="mark mark-{{ state_name(site) }}" aria-hidden="true"></span>
+{% endmacro %}

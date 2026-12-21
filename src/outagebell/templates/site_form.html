@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "macros.html" import action_button %}
+{% set page_title = t("edit_title", name=site.name) if site else t("add_site") %}
+{% macro field_error(name) %}{% if errors[name] %}<p class="error" id="{{ name }}-error">{{ t(errors[name]) }}</p>{% endif %}{% endmacro %}
+{% macro error_attributes(name) %}{% if errors[name] %} aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}{% endmacro %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block headline %}<h1>{{ page_title }}</h1>{% endblock %}
+{% block content %}
+<form class="form" method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field">
+    <label for="name">{{ t("field_name") }}</label>
+    <input id="name" name="name" maxlength="80" required value="{{ form.name }}"{{ error_attributes("name") }}>
+    {{ field_error("name") }}
+  </div>
+  <div class="field">
+    <label for="url">{{ t("field_url") }}</label>
+    <input id="url" name="url" type="url" inputmode="url" maxlength="2000" required placeholder="https://example.com" value="{{ form.url }}"{{ error_attributes("url") }}>
+    {{ field_error("url") }}
+  </div>
+  <div class="field field-short">
+    <label for="interval">{{ t("field_interval") }}</label>
+    <input id="interval" name="interval" type="number" min="1" max="1440" required value="{{ form.interval }}"{{ error_attributes("interval") }}>
+    {{ field_error("interval") }}
+  </div>
+  <div class="field">
+    <label for="expected_text">{{ t("field_expected_text") }} <span class="secondary">{{ t("optional") }}</span></label>
+    <input id="expected_text" name="expected_text" maxlength="200" value="{{ form.expected_text }}"{{ error_attributes("expected_text") }}>
+    {{ field_error("expected_text") }}
+    <p class="secondary">{{ t("help_expected_text") }}</p>
+  </div>
+  <div class="field field-checkbox">
+    <input id="is_public" name="is_public" type="checkbox"{% if form.is_public %} checked{% endif %}>
+    <label for="is_public">{{ t("field_public") }}</label>
+  </div>
+  <div class="form-actions">
+    <button class="button button-primary" type="submit">{{ t("save") if site else t("add_site") }}</button>
+    <a href="{{ url_for('dashboard.show_site', site_id=site.id) if site else url_for('dashboard.show_sites') }}">{{ t("cancel") }}</a>
+  </div>
+</form>
+{% if site %}
+<details class="danger-zone">
+  <summary>{{ t("delete_site") }}</summary>
+  <p>{{ t("delete_warning") }}</p>
+  {{ action_button("dashboard.delete_site", t("delete_confirm", name=site.name), "button button-danger", site.id) }}
+</details>
+{% endif %}
+{% endblock %}

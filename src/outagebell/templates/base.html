@@ -1,0 +1,36 @@
+{% from "macros.html" import preference_link %}
+<!doctype html>
+<html lang="{{ language }}" data-theme="{{ theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}{% endblock %} | outagebell</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='page.js') }}" defer></script>
+</head>
+<body{% block body_attributes %}{% endblock %}>
+  <a class="skip-link" href="#content">{{ t("skip_to_content") }}</a>
+  <header class="band {% block band_state %}{% endblock %}">
+    <div class="page-width">
+      <nav class="top-bar" aria-label="{{ t('navigation') }}">
+        <a class="brand" href="{% block home %}{{ url_for('dashboard.show_sites') }}{% endblock %}">outagebell</a>
+        {% block actions %}{% endblock %}
+      </nav>
+      <div class="headline">{% block headline %}{% endblock %}</div>
+    </div>
+  </header>
+  <main id="content" class="page-width">{% block content %}{% endblock %}</main>
+  <footer class="page-width preferences">
+    <p>
+      <span>{{ t("language_label") }}</span>
+      {% for code in languages %}{{ preference_link("lang", code, t("language_" ~ code), code == language) }}{% endfor %}
+    </p>
+    <p>
+      <span>{{ t("theme_label") }}</span>
+      {% for name in themes %}{{ preference_link("theme", name, t("theme_" ~ name), name == theme) }}{% endfor %}
+    </p>
+  </footer>
+</body>
+</html>

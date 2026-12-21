@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros.html" import action_button, day_strip, state_mark, state_text %}
+{% set outages = overviews | selectattr("incident") | rejectattr("site.is_paused") | list %}
+{% set watched = overviews | rejectattr("site.is_paused") | list %}
+{% set waiting = watched | selectattr("site.status", "equalto", "unknown") | list %}
+{% block title %}{{ t_count("headline_down", outages | length) if outages else t("sites_title") }}{% endblock %}
+{% block body_attributes %} data-refresh-seconds="30"{% endblock %}
+{% block band_state %}{{ "band-down" if outages }}{% endblock %}
+{% block actions %}
+<div class="actions">
+  <a class="button" href="{{ url_for('dashboard.show_new_site') }}">{{ t("add_site") }}</a>
+  {{ action_button("auth.log_out", t("log_out"), "button button-quiet") }}
+</div>
+{% endblock %}
+{% block headline %}
+{% if outages | length == 1 %}
+<h1>{{ t("headline_one_down", name=outages[0].site.name) }}</h1>
+<p>{{ cause(outages[0].incident) }}. {{ t("headline_since", duration=duration(now - outages[0].incident.started_at)) }}</p>
+{% elif outages %}
+<h1>{{ t_count("headline_down", outages | length) }}</h1>
+<p>{{ outages | map(attribute="site.name") | join(", ") }}</p>
+{% elif waiting %}
+<h1>{{ t("headline_waiting") }}</h1>
+{% elif watched %}
+<h1>{{ t_count("headline_up", watched | length) }}</h1>
+{% elif overviews %}
+<h1>{{ t("headline_paused") }}</h1>
+{% else %}
+<h1>{{ t("headline_empty") }}</h1>
+{% endif %}
+{% endblock %}
+{% block content %}
+{% if overviews %}
+<ul class="site-list">
+  {% for overview in overviews %}
+  {% set site = overview.site %}
+  <li class="site-row{{ ' site-row-paused' if site.is_paused }}">
+    <div class="site-identity">
+      {{ state_mark(site) }}
+      <div>
+        <a class="site-name" href="{{ url_for('dashboard.show_site', site_id=site.id) }}">{{ site.name }}</a>
+        <span class="secondary">{{ site.url | host }}</span>
+      </div>
+    </div>
+    <div class="site-state">{{ state_text(t, duration, now, overview) }}</div>
+    <div class="site-strip">{{ day_strip(overview.strip, t("strip_label", value=percentage(overview.availability["24h"]))) }}</div>
+    <dl class="site-figures">
+      <div><dt>{{ t("period_24h") }}</dt><dd>{{ percentage(overview.availability["24h"]) }}</dd></div>
+      <div><dt>{{ t("response_time") }}</dt><dd>{% if overview.latest_check and overview.latest_check.response_ms is not none %}{{ overview.latest_check.response_ms }} ms{% else %}{{ t("not_available") }}{% endif %}</dd></div>
+      <div><dt>{{ t("certificate") }}</dt><dd>{% if site.certificate_expires_at %}{% set days = days_until(site.certificate_expires_at) %}<span{% if days <= certificate_warning_days %} class="warning"{% endif %}>{{ t_count("days_left", days) }}</span>{% else %}{{ t("not_available") }}{% endif %}</dd></div>
+    </dl>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>{{ t("empty_help") }}</p>
+<p><a class="button button-primary" href="{{ url_for('dashboard.show_new_site') }}">{{ t("add_site") }}</a></p>
+{% endif %}
+{% endblock %}
