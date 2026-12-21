@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=9.2,<10", "ruff>=0.17.8,<0.18"]
+dev = ["pytest>=9.2,<10", "ruff>=0.17.8,<0.18", "trustme>=1.2"]
 
 [project.scripts]
 outagebell = "outagebell.cli:main"
