@@ -1,0 +1,22 @@
+{
+  "duration_days": "{days} d {hours} h",
+  "duration_hours": "{hours} h {minutes} min",
+  "duration_minutes": "{minutes} min {seconds} s",
+  "duration_seconds": "{seconds} s",
+  "no_data": "No data yet",
+  "config_password_hash_missing": "OUTAGEBELL_PASSWORD_HASH is not set. Create one with: outagebell hash-password",
+  "config_password_hash_invalid": "OUTAGEBELL_PASSWORD_HASH is not a valid hash. In a shell, put the value between single quotes because it contains $ signs.",
+  "config_secret_key_invalid": "OUTAGEBELL_SECRET_KEY must contain at least {minimum} characters.",
+  "config_webhook_invalid": "OUTAGEBELL_DISCORD_WEBHOOK must be a full http or https address.",
+  "config_proxy_count_invalid": "OUTAGEBELL_PROXY_COUNT must be a whole number between 0 and {maximum}.",
+  "config_language_invalid": "OUTAGEBELL_LANGUAGE must be one of: {choices}.",
+  "cli_description": "Monitor websites and send Discord alerts.",
+  "cli_lang_help": "language of the messages",
+  "cli_hash_help": "create the hash of the dashboard password",
+  "cli_password_prompt": "Password: ",
+  "cli_password_confirm": "Repeat the password: ",
+  "cli_password_short": "The password must contain at least {minimum} characters.",
+  "cli_password_mismatch": "The two passwords are different.",
+  "days_left_one": "{count} day left",
+  "days_left_other": "{count} days left"
+}

@@ -1,0 +1,22 @@
+{
+  "duration_days": "{days} j {hours} h",
+  "duration_hours": "{hours} h {minutes} min",
+  "duration_minutes": "{minutes} min {seconds} s",
+  "duration_seconds": "{seconds} s",
+  "no_data": "Pas encore de données",
+  "config_password_hash_missing": "OUTAGEBELL_PASSWORD_HASH n'est pas définie. Créez un hash avec : outagebell hash-password",
+  "config_password_hash_invalid": "OUTAGEBELL_PASSWORD_HASH n'est pas un hash valide. Dans un terminal, mettez la valeur entre guillemets simples car elle contient des signes $.",
+  "config_secret_key_invalid": "OUTAGEBELL_SECRET_KEY doit contenir au moins {minimum} caractères.",
+  "config_webhook_invalid": "OUTAGEBELL_DISCORD_WEBHOOK doit être une adresse http ou https complète.",
+  "config_proxy_count_invalid": "OUTAGEBELL_PROXY_COUNT doit être un nombre entier entre 0 et {maximum}.",
+  "config_language_invalid": "OUTAGEBELL_LANGUAGE doit être une de ces valeurs : {choices}.",
+  "cli_description": "Surveille des sites web et envoie des alertes Discord.",
+  "cli_lang_help": "langue des messages",
+  "cli_hash_help": "créer le hash du mot de passe du tableau de bord",
+  "cli_password_prompt": "Mot de passe : ",
+  "cli_password_confirm": "Répétez le mot de passe : ",
+  "cli_password_short": "Le mot de passe doit contenir au moins {minimum} caractères.",
+  "cli_password_mismatch": "Les deux mots de passe sont différents.",
+  "days_left_one": "{count} jour restant",
+  "days_left_other": "{count} jours restants"
+}
