@@ -1,11 +1,15 @@
 from contextlib import closing
 
 import pytest
+from werkzeug.security import generate_password_hash
 
+from outagebell.config import Config
 from outagebell.database import connect, initialize_database
 from outagebell.sites import SiteSettings, create_site
 
 START = 1_800_000_000
+TEST_PASSWORD = "correct horse battery"
+TEST_PASSWORD_HASH = generate_password_hash(TEST_PASSWORD, method="pbkdf2:sha256:1000")
 
 
 @pytest.fixture
@@ -34,3 +38,19 @@ def add_site(connection):
         return create_site(connection, SiteSettings(**{**values, **changes}), START)
 
     return add
+
+
+@pytest.fixture
+def make_config(database_path):
+    def make(**changes):
+        values = {
+            "password_hash": TEST_PASSWORD_HASH,
+            "secret_key": "test" * 8,
+            "database_path": database_path,
+            "discord_webhook": None,
+            "proxy_count": 0,
+            "language": "en",
+        }
+        return Config(**{**values, **changes})
+
+    return make
