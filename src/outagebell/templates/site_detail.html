@@ -16,7 +16,8 @@
 {% endblock %}
 {% block headline %}
 <h1>{{ site.name }}</h1>
-<p>{{ state_text(t, duration, now, overview) }} <a href="{{ site.url }}" rel="noreferrer">{{ site.url }}</a></p>
+<p>{{ state_text(t, duration, now, overview) }}</p>
+<p><a href="{{ site.url }}" rel="noreferrer">{{ site.url }}</a></p>
 {% endblock %}
 {% block content %}
 <section aria-labelledby="availability-title">

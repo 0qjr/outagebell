@@ -10,7 +10,7 @@
   --up: light-dark(#1f8a5b, #45b384);
   --down: light-dark(#c4314b, #f0657b);
   --warning: light-dark(#8a5a00, #f2b84b);
-  --outage-fill: light-dark(#f6d5da, #4d2530);
+  --outage-fill: light-dark(#eeb0bb, #6e2c3b);
   --band: #12303d;
   --band-down: #a3213a;
   --band-ink: #ffffff;
@@ -133,8 +133,11 @@ a {
   text-wrap: balance;
 }
 
-.headline p {
+.headline h1 + p {
   margin-top: 0.75rem;
+}
+
+.headline p {
   color: var(--band-ink-secondary);
 }
 

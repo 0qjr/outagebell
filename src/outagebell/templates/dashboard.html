@@ -45,7 +45,7 @@
     <div class="site-state">{{ state_text(t, duration, now, overview) }}</div>
     <div class="site-strip">{{ day_strip(overview.strip, t("strip_label", value=percentage(overview.availability["24h"]))) }}</div>
     <dl class="site-figures">
-      <div><dt>{{ t("period_24h") }}</dt><dd>{{ percentage(overview.availability["24h"]) }}</dd></div>
+      <div><dt>{{ t("availability_24h") }}</dt><dd>{{ percentage(overview.availability["24h"]) }}</dd></div>
       <div><dt>{{ t("response_time") }}</dt><dd>{% if overview.latest_check and overview.latest_check.response_ms is not none %}{{ overview.latest_check.response_ms }} ms{% else %}{{ t("not_available") }}{% endif %}</dd></div>
       <div><dt>{{ t("certificate") }}</dt><dd>{% if site.certificate_expires_at %}{% set days = days_until(site.certificate_expires_at) %}<span{% if days <= certificate_warning_days %} class="warning"{% endif %}>{{ t_count("days_left", days) }}</span>{% else %}{{ t("not_available") }}{% endif %}</dd></div>
     </dl>

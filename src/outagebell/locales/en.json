@@ -58,7 +58,7 @@
   "headline_one_down": "{name} is down",
   "headline_down_one": "{count} site is down",
   "headline_down_other": "{count} sites are down",
-  "headline_since": "Since {duration}.",
+  "headline_since": "Started {duration} ago.",
   "headline_up_one": "The site is online",
   "headline_up_other": "All {count} sites are online",
   "headline_waiting": "First check in progress",
@@ -122,5 +122,6 @@
   "cli_host_help": "address to listen on (default: 127.0.0.1)",
   "cli_port_help": "port to listen on (default: 8000)",
   "cli_debug_help": "reload the code when it changes",
-  "database_unavailable": "The database cannot be opened: {path}"
+  "database_unavailable": "The database cannot be opened: {path}",
+  "availability_24h": "Availability over 24 hours"
 }

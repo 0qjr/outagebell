@@ -122,5 +122,6 @@
   "cli_host_help": "adresse d'écoute (par défaut : 127.0.0.1)",
   "cli_port_help": "port d'écoute (par défaut : 8000)",
   "cli_debug_help": "recharger le code quand il change",
-  "database_unavailable": "Impossible d'ouvrir la base de données : {path}"
+  "database_unavailable": "Impossible d'ouvrir la base de données : {path}",
+  "availability_24h": "Disponibilité sur 24 heures"
 }
