@@ -18,5 +18,19 @@
   "cli_password_short": "Le mot de passe doit contenir au moins {minimum} caractères.",
   "cli_password_mismatch": "Les deux mots de passe sont différents.",
   "days_left_one": "{count} jour restant",
-  "days_left_other": "{count} jours restants"
+  "days_left_other": "{count} jours restants",
+  "alert_down_title": "{name} est en panne",
+  "alert_down_text": "{cause}. Premier échec : <t:{start}:f>.",
+  "alert_up_title": "{name} est de nouveau en ligne",
+  "alert_up_text": "La coupure a duré {duration}.",
+  "alert_certificate_title": "{name} : certificat bientôt expiré",
+  "alert_certificate_text_one": "Le certificat SSL expire dans {count} jour, le <t:{date}:f>.",
+  "alert_certificate_text_other": "Le certificat SSL expire dans {count} jours, le <t:{date}:f>.",
+  "cause_timeout": "Pas de réponse en 10 secondes",
+  "cause_connection": "Connexion impossible",
+  "cause_certificate": "Connexion sécurisée refusée : le certificat est expiré, invalide ou non reconnu",
+  "cause_http_status": "Le serveur a répondu avec le code HTTP {status}",
+  "cause_text_missing": "Le texte attendu est absent de la page",
+  "cause_redirects": "Trop de redirections",
+  "cause_invalid_response": "Le serveur a envoyé une réponse invalide"
 }

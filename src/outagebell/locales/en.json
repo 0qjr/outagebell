@@ -18,5 +18,19 @@
   "cli_password_short": "The password must contain at least {minimum} characters.",
   "cli_password_mismatch": "The two passwords are different.",
   "days_left_one": "{count} day left",
-  "days_left_other": "{count} days left"
+  "days_left_other": "{count} days left",
+  "alert_down_title": "{name} is down",
+  "alert_down_text": "{cause}. First failure: <t:{start}:f>.",
+  "alert_up_title": "{name} is back online",
+  "alert_up_text": "The outage lasted {duration}.",
+  "alert_certificate_title": "{name}: certificate about to expire",
+  "alert_certificate_text_one": "The SSL certificate expires in {count} day, on <t:{date}:f>.",
+  "alert_certificate_text_other": "The SSL certificate expires in {count} days, on <t:{date}:f>.",
+  "cause_timeout": "No response within 10 seconds",
+  "cause_connection": "Connection impossible",
+  "cause_certificate": "Secure connection refused: the certificate is expired, invalid or not trusted",
+  "cause_http_status": "The server answered with HTTP code {status}",
+  "cause_text_missing": "The expected text is not in the page",
+  "cause_redirects": "Too many redirects",
+  "cause_invalid_response": "The server sent an invalid response"
 }
